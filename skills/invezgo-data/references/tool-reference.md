@@ -302,7 +302,7 @@ node scripts/run.mjs order-book code=BBCA market=RG
 | `code` | ya | string | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
 | `market` | ya | string | Jenis pasar: `RG` = Pasar Reguler, `NG` = Pasar Negosiasi, `TN` = Pasar Tunai. Gunakan `RG` untuk analisis pergerakan harga pada umumnya. Pilihan: `RG`, `NG`, `TN`. |
 | `date` | tidak | string | Tanggal order book historis (`YYYY-MM-DD`), tersedia mulai `2026-03-25`. Wajib dikirim bersama `time`; kosongkan keduanya untuk data realtime. |
-| `time` | tidak | string | Jam snapshot order book dalam WIB, format `HH:mm` pada jam perdagangan (09:00–15:59). Wajib dikirim bersama `date`. |
+| `time` | tidak | string | Jam snapshot order book dalam WIB, format `HH:mm` atau `HH:mm:ss` pada jam perdagangan (09:00–15:59); mengembalikan snapshot terdekat pada tanggal tersebut. Wajib dikirim bersama `date`. |
 
 ### `queue`
 
@@ -344,6 +344,47 @@ node scripts/run.mjs running-trade code=BBCA date=2026-03-25
 | `timefrom` | tidak | string | Jam awal transaksi dalam WIB, format `HH:mm` atau `HH:mm:ss`. Diabaikan saat jam bursa (tanggal hari ini, 08:45–16:15 WIB pada hari bursa); hanya berlaku pada pengambilan data sehari penuh. |
 | `timeto` | tidak | string | Jam akhir transaksi dalam WIB, format `HH:mm` atau `HH:mm:ss`. Tanpa detik, dihitung hingga detik ke-59. Diabaikan saat jam bursa (tanggal hari ini, 08:45–16:15 WIB pada hari bursa); hanya berlaku pada pengambilan data sehari penuh. |
 | `sort` | tidak | string | Arah pengurutan: `ASC` = menaik (terlama lebih dulu), `DESC` = menurun (terbaru lebih dulu). Diabaikan saat jam bursa (tanggal hari ini, 08:45–16:15 WIB pada hari bursa); hanya berlaku pada pengambilan data sehari penuh. Pilihan: `ASC`, `DESC`. Default: `ASC`. |
+
+### `large-orders`
+
+Stock Large Orders. Get large aggressive orders for one trading day: trades are grouped by the aggressor's order number (the party that triggered the trade; the side comes from `action` BUY/SELL), regular board (RG) only.
+
+```bash
+node scripts/run.mjs large-orders code=BBCA date=2024-12-30
+```
+
+| Argumen | Wajib | Tipe | Keterangan |
+|---|---|---|---|
+| `code` | ya | string | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
+| `date` | ya | string | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+
+### `footprint`
+
+Stock Footprint. Get the footprint of one trading day: traded volume per minute per price, split by aggressor side (BUY = HAKA, SELL = HAKI; the side comes from `action`), regular board (RG) only.
+
+```bash
+node scripts/run.mjs footprint code=BBCA date=2024-12-30
+```
+
+| Argumen | Wajib | Tipe | Keterangan |
+|---|---|---|---|
+| `code` | ya | string | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
+| `date` | ya | string | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+
+### `candle-brokers`
+
+Stock Candle Brokers. Get the brokers behind the trades of one time window (e.g. one candle) on a trading day: aggressor and passive sides, net per broker, and foreign lot totals. Regular board (RG) only, with a known trade side.
+
+```bash
+node scripts/run.mjs candle-brokers code=BBCA date=2024-12-30 timefrom=09:00:00 timeto=09:04:59
+```
+
+| Argumen | Wajib | Tipe | Keterangan |
+|---|---|---|---|
+| `code` | ya | string | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
+| `date` | ya | string | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `timefrom` | ya | string | Awal jendela waktu (`HH:MM` atau `HH:MM:SS`, WIB). Harus kelipatan menit penuh (detik `:00`). |
+| `timeto` | ya | string | Akhir jendela waktu inklusif (`HH:MM` atau `HH:MM:SS`, WIB). Harus berakhir di detik `:59`, tidak lebih awal dari `timefrom`, dan maksimal 1 jam dari `timefrom`. |
 
 ### `price-table`
 
@@ -401,7 +442,7 @@ node scripts/run.mjs price-seasonal code=BBCA range=3
 
 ### `batch-order-book`
 
-Batch Stock Order Book. Get order book data for multiple stocks at once in a single request (up to 10 codes on the MAX plan, 25 on the ELITE plan).
+Batch Stock Order Book. Get order book data for multiple stocks at once in a single request (up to 20 codes on the MAX plan, 50 on the ELITE plan).
 
 ```bash
 node scripts/run.mjs batch-order-book 'code=BBCA|GOTO|TLKM'
@@ -409,14 +450,14 @@ node scripts/run.mjs batch-order-book 'code=BBCA|GOTO|TLKM'
 
 | Argumen | Wajib | Tipe | Keterangan |
 |---|---|---|---|
-| `code` | ya | string | Daftar kode saham yang dipisahkan `\|` atau koma, mis. `BBCA\|GOTO\|TLKM`. Maksimal 10 kode (paket MAX) atau 25 kode (paket ELITE) per request. |
+| `code` | ya | string | Daftar kode saham yang dipisahkan `\|` atau koma, mis. `BBCA\|GOTO\|TLKM`. Maksimal 20 kode (paket MAX) atau 50 kode (paket ELITE) per request. |
 | `market` | tidak | string | Jenis pasar: `RG` = Pasar Reguler, `NG` = Pasar Negosiasi, `TN` = Pasar Tunai. Gunakan `RG` untuk analisis pergerakan harga pada umumnya. Default `RG` bila tidak diisi. Pilihan: `RG`, `NG`, `TN`. Default: `RG`. |
 | `date` | tidak | string | Tanggal order book historis (`YYYY-MM-DD`), data tersedia mulai `2026-03-25`. Kirim bersama `time`; kosongkan keduanya untuk data realtime. |
-| `time` | tidak | string | Jam order book dalam WIB, format `HH:mm` dengan presisi menit. Kirim bersama `date`. |
+| `time` | tidak | string | Jam order book dalam WIB, format `HH:mm` atau `HH:mm:ss`; diambil snapshot terdekat pada tanggal tersebut. Kirim bersama `date`. |
 
 ### `batch-intraday-data`
 
-Batch Stock Intraday Data. Get compact intraday price data for multiple stocks at once in a single request (up to 10 codes on the MAX plan, 25 on the ELITE plan).
+Batch Stock Intraday Data. Get compact intraday price data for multiple stocks at once in a single request (up to 20 codes on the MAX plan, 50 on the ELITE plan).
 
 ```bash
 node scripts/run.mjs batch-intraday-data 'code=BBCA|GOTO|TLKM'
@@ -424,13 +465,13 @@ node scripts/run.mjs batch-intraday-data 'code=BBCA|GOTO|TLKM'
 
 | Argumen | Wajib | Tipe | Keterangan |
 |---|---|---|---|
-| `code` | ya | string | Daftar kode saham yang dipisahkan `\|` atau koma, mis. `BBCA\|GOTO\|TLKM`. Maksimal 10 kode (paket MAX) atau 25 kode (paket ELITE) per request. |
+| `code` | ya | string | Daftar kode saham yang dipisahkan `\|` atau koma, mis. `BBCA\|GOTO\|TLKM`. Maksimal 20 kode (paket MAX) atau 50 kode (paket ELITE) per request. |
 | `market` | tidak | string | Jenis pasar: `RG` = Pasar Reguler, `NG` = Pasar Negosiasi, `TN` = Pasar Tunai. Gunakan `RG` untuk analisis pergerakan harga pada umumnya. Default `RG` bila tidak diisi. Pilihan: `RG`, `NG`, `TN`. Default: `RG`. |
 | `date` | tidak | string | Tanggal data historis (`YYYY-MM-DD`). Kosongkan untuk data realtime hari ini. |
 
 ### `batch-intraday-index`
 
-Batch Index Intraday Data. Get compact intraday data for multiple indexes at once in a single request (up to 10 codes on the MAX plan, 25 on the ELITE plan).
+Batch Index Intraday Data. Get compact intraday data for multiple indexes at once in a single request (up to 20 codes on the MAX plan, 50 on the ELITE plan).
 
 ```bash
 node scripts/run.mjs batch-intraday-index 'code=COMPOSITE|LQ45|IDX30'
@@ -438,7 +479,7 @@ node scripts/run.mjs batch-intraday-index 'code=COMPOSITE|LQ45|IDX30'
 
 | Argumen | Wajib | Tipe | Keterangan |
 |---|---|---|---|
-| `code` | ya | string | Daftar kode indeks yang dipisahkan `\|` atau koma, mis. `COMPOSITE\|LQ45\|IDX30`. Maksimal 10 kode (paket MAX) atau 25 kode (paket ELITE) per request. Daftar indeks tersedia di `/analysis/list/index`. |
+| `code` | ya | string | Daftar kode indeks yang dipisahkan `\|` atau koma, mis. `COMPOSITE\|LQ45\|IDX30`. Maksimal 20 kode (paket MAX) atau 50 kode (paket ELITE) per request. Daftar indeks tersedia di `/analysis/list/index`. |
 
 ## Broker flow & bandarmologi
 
@@ -791,6 +832,19 @@ node scripts/run.mjs shareholder-classify-table code=BBCA
 |---|---|---|---|
 | `code` | ya | string | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
 
+### `free-float`
+
+Stock Free Float. Get the issuer's monthly free float share data for a specific period.
+
+```bash
+node scripts/run.mjs free-float code=BBCA range=6
+```
+
+| Argumen | Wajib | Tipe | Keterangan |
+|---|---|---|---|
+| `code` | ya | string | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
+| `range` | ya | integer | Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan. |
+
 ## Laporan insider & pemegang saham besar
 
 ### `insider`
@@ -950,6 +1004,20 @@ node scripts/run.mjs keystat-chart code=BBCA type=FY name=ROE
 | `limit` | tidak | integer | Jumlah periode terakhir yang ditampilkan (default 8). Maksimal 8 untuk periode kuartalan (`Q`, `Q1`-`Q4`) dan 3 untuk `type=FY`; karena default 8 melebihi batas FY, `limit` (1-3) wajib diisi saat `type=FY`. Default: `8`. |
 | `name` | ya | string | Nama rasio atau statistik kunci yang akan ditampilkan sebagai grafik, mis. `ROE`, `PER`, atau `PBV`. Gunakan nama yang sama persis dengan response `/analysis/keystat/{code}`. |
 
+### `flow-of-funds`
+
+Stock Flow of Funds. Get a company's income statement flow of funds (Sankey) per period: revenue by product/service, cost of revenue and its breakdown, operating expenses, operating profit, profit before tax, tax, net profit and profit attributable to the parent.
+
+```bash
+node scripts/run.mjs flow-of-funds code=BBCA type=FY
+```
+
+| Argumen | Wajib | Tipe | Keterangan |
+|---|---|---|---|
+| `code` | ya | string | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
+| `type` | ya | string | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. Pilihan: `FY`, `Q`, `Q1`, `Q2`, `Q3`, `Q4`. |
+| `limit` | tidak | integer | Jumlah periode terakhir yang ditampilkan. Default: `8`. |
+
 ### `news`
 
 Stock News. Get the stock news listing (NEWS-category posts).
@@ -966,7 +1034,7 @@ node scripts/run.mjs news
 
 ### `disclosure`
 
-Stock Disclosure Information. Get the IDX disclosure listing (REPORT-category posts).
+Stock Disclosure Information. Get the IDX disclosure listing.
 
 ```bash
 node scripts/run.mjs disclosure
@@ -977,6 +1045,7 @@ node scripts/run.mjs disclosure
 | `page` | tidak | integer | Nomor halaman, dimulai dari 1. Default: `1`. |
 | `limit` | tidak | integer | Jumlah data per halaman, 1-100. Default: `20`. |
 | `code` | tidak | string | Filter kode saham, mis. `BBCA` (opsional). |
+| `type` | tidak | string | Filter tipe laporan (opsional, huruf besar/kecil bebas). Pilihan: `shareholder`, `financial`, `rups`, `volatility_explanation`, `press_release`, `public_expose`, `right_issue`, `dividen`, `ad_publication`, `use_of_proceeds`, `exchange_clarification`, `trading_suspension`, `operational_report`, `annual_report`, `financial_info`, `rating`, `structured_warrant`, `bond`, `management`, `buyback`, `ownership`, `capital_action`, `public_offering`, `material_transaction`, `agreement`, `corporate_group`, `articles_identity`, `legal`, `material_info`, `other`. |
 
 ### `calendar`
 

@@ -1,7 +1,7 @@
 ---
 name: invezgo-screener
 description: Screen Indonesian stocks (IDX / BEI) with Invezgo screener formulas and ownership reports. Use when the user wants to find stocks matching criteria (price, volume, technical indicators, order book, broker flow), translate natural-language criteria into a screener formula, manage saved screener presets, or list insider transactions and major shareholders (above 5% or 1%).
-version: 2.0.0
+version: 2.1.0
 metadata: {"openclaw": {"requires": {"bins": ["node"], "env": ["INVEZGO_API_KEY"]}, "primaryEnv": "INVEZGO_API_KEY", "homepage": "https://invezgo.com"}, "hermes": {"tags": ["finance", "stocks", "indonesia", "screener"]}}
 required_environment_variables:
   - name: INVEZGO_API_KEY

@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { skill, tools } from "./tools.mjs";
 
-const VERSION = "2.0.0";
+const VERSION = "2.1.0";
 const PERSONAL_SEGMENTS = new Set(["watchlists", "journals", "portfolios", "trades", "alerts", "screener"]);
 const QUOTA_MESSAGE = /quota|kuota|monthly|bulanan/i;
 const CACHE_TTL_MS = { default: 60_000, realtime: 5_000 };

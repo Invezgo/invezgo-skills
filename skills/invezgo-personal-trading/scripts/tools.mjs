@@ -20,40 +20,78 @@ export const tools = {
         "in": "body",
         "type": "string",
         "required": false,
-        "description": "",
-        "nullable": true
+        "description": ""
       },
       "category": {
         "in": "body",
         "type": "string[]",
         "required": false,
         "description": "Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti [\"SYARIAH\", \"IDXENERGY\"])",
-        "nullable": true
+        "enum": [
+          "COMPOSITE",
+          "SYARIAH",
+          "IDXENERGY",
+          "IDXBASIC",
+          "IDXINDUST",
+          "IDXNONCYC",
+          "IDXCYCLIC",
+          "IDXHEALTH",
+          "IDXFINANCE",
+          "IDXPROPERT",
+          "IDXTECHNO",
+          "IDXINFRA",
+          "IDXTRANS"
+        ]
       },
       "every": {
         "in": "body",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "",
+        "enum": [
+          "FOURTY_FIVE_SECONDS",
+          "ONE_MINUTE",
+          "FIVE_MINUTES",
+          "TEN_MINUTES",
+          "THIRTY_MINUTES",
+          "ONE_HOUR",
+          "END_SESSION",
+          "END_OF_DAY"
+        ]
       },
       "send": {
         "in": "body",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "",
+        "enum": [
+          "IN_OUT",
+          "IN",
+          "OUT"
+        ]
       },
       "scope": {
         "in": "body",
         "type": "string[]",
         "required": false,
-        "description": "",
-        "nullable": true
+        "description": ""
       },
       "formula": {
         "in": "body",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "Formula alert, maksimal 2048 karakter (sama dengan formula screener)"
+      },
+      "channel": {
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "description": "Tujuan pengiriman alert. TELEGRAM (default), WEBHOOK (webhook akun, domain `alert`), atau MCP (MCP Events untuk agen AI). WEBHOOK dan MCP membutuhkan paket PRIME, MAX, atau ELITE.",
+        "enum": [
+          "TELEGRAM",
+          "WEBHOOK",
+          "MCP"
+        ]
       }
     },
     "example": "alert-create 'name=BBCA tembus 10.000' category=COMPOSITE every=FIVE_MINUTES send=IN scope=public 'formula=close > 10000'"
@@ -104,7 +142,21 @@ export const tools = {
         "type": "string[]",
         "required": false,
         "description": "Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti [\"SYARIAH\", \"IDXENERGY\"])",
-        "nullable": true
+        "enum": [
+          "COMPOSITE",
+          "SYARIAH",
+          "IDXENERGY",
+          "IDXBASIC",
+          "IDXINDUST",
+          "IDXNONCYC",
+          "IDXCYCLIC",
+          "IDXHEALTH",
+          "IDXFINANCE",
+          "IDXPROPERT",
+          "IDXTECHNO",
+          "IDXINFRA",
+          "IDXTRANS"
+        ]
       }
     },
     "example": "alert-test 'formula=close > prev AND volume > 1000000' category=SYARIAH"
@@ -133,40 +185,78 @@ export const tools = {
         "in": "body",
         "type": "string",
         "required": false,
-        "description": "",
-        "nullable": true
+        "description": ""
       },
       "category": {
         "in": "body",
         "type": "string[]",
         "required": false,
         "description": "Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti [\"SYARIAH\", \"IDXENERGY\"])",
-        "nullable": true
+        "enum": [
+          "COMPOSITE",
+          "SYARIAH",
+          "IDXENERGY",
+          "IDXBASIC",
+          "IDXINDUST",
+          "IDXNONCYC",
+          "IDXCYCLIC",
+          "IDXHEALTH",
+          "IDXFINANCE",
+          "IDXPROPERT",
+          "IDXTECHNO",
+          "IDXINFRA",
+          "IDXTRANS"
+        ]
       },
       "every": {
         "in": "body",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "",
+        "enum": [
+          "FOURTY_FIVE_SECONDS",
+          "ONE_MINUTE",
+          "FIVE_MINUTES",
+          "TEN_MINUTES",
+          "THIRTY_MINUTES",
+          "ONE_HOUR",
+          "END_SESSION",
+          "END_OF_DAY"
+        ]
       },
       "send": {
         "in": "body",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "",
+        "enum": [
+          "IN_OUT",
+          "IN",
+          "OUT"
+        ]
       },
       "formula": {
         "in": "body",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "Formula alert, maksimal 2048 karakter (sama dengan formula screener)"
       },
       "scope": {
         "in": "body",
         "type": "string[]",
         "required": false,
-        "description": "",
-        "nullable": true
+        "description": ""
+      },
+      "channel": {
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "description": "Tujuan pengiriman alert. TELEGRAM (default), WEBHOOK (webhook akun, domain `alert`), atau MCP (MCP Events untuk agen AI). WEBHOOK dan MCP membutuhkan paket PRIME, MAX, atau ELITE. Jika tidak dikirim, channel alert tidak berubah.",
+        "enum": [
+          "TELEGRAM",
+          "WEBHOOK",
+          "MCP"
+        ]
       }
     },
     "example": "alert-update id=1 'name=BBCA tembus 10.000' category=COMPOSITE every=FIVE_MINUTES send=IN_OUT 'formula=close > 10000' scope=public"
@@ -253,7 +343,10 @@ export const tools = {
         "type": "string",
         "required": false,
         "description": "",
-        "nullable": true
+        "enum": [
+          "BUY",
+          "SELL"
+        ]
       },
       "scope": {
         "in": "body",
@@ -264,12 +357,12 @@ export const tools = {
       "note": {
         "in": "body",
         "type": "string",
-        "required": false,
+        "required": true,
         "description": "",
         "nullable": true
       }
     },
-    "example": "journal-add code=BBCA broker=AK date=2026-10-16 lot=10 fee=0.15 price=9875 scope=public"
+    "example": "journal-add code=BBCA broker=AK date=2026-10-16 lot=10 fee=0.15 price=9875 scope=public note=VALUE"
   },
   "journal-delete": {
     "summary": "Delete Journal Transactions",
@@ -495,8 +588,7 @@ export const tools = {
         "in": "body",
         "type": "string",
         "required": false,
-        "description": "",
-        "nullable": true
+        "description": ""
       }
     },
     "example": "trade-update-note id=1"
@@ -583,8 +675,7 @@ export const tools = {
         "in": "body",
         "type": "string",
         "required": false,
-        "description": "",
-        "nullable": true
+        "description": ""
       },
       "scope": {
         "in": "body",
@@ -726,8 +817,7 @@ export const tools = {
         "in": "body",
         "type": "string",
         "required": false,
-        "description": "",
-        "nullable": true
+        "description": ""
       }
     },
     "example": "watchlist-update-note id=1"

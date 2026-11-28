@@ -300,14 +300,28 @@ export const tools = {
         "in": "body",
         "type": "string",
         "required": true,
-        "description": "Formula untuk screening saham"
+        "description": "Formula untuk screening saham - Mengacu pada [Variabel Formula](https://docs.invezgo.com/features/formula-variables/)"
       },
       "category": {
         "in": "body",
         "type": "string[]",
         "required": false,
         "description": "Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti [\"SYARIAH\", \"IDXENERGY\"])",
-        "nullable": true
+        "enum": [
+          "COMPOSITE",
+          "SYARIAH",
+          "IDXENERGY",
+          "IDXBASIC",
+          "IDXINDUST",
+          "IDXNONCYC",
+          "IDXCYCLIC",
+          "IDXHEALTH",
+          "IDXFINANCE",
+          "IDXPROPERT",
+          "IDXTECHNO",
+          "IDXINFRA",
+          "IDXTRANS"
+        ]
       }
     },
     "example": "screener 'formula=close > prev AND volume > 1000000' category=SYARIAH"
@@ -357,15 +371,13 @@ export const tools = {
         "in": "body",
         "type": "string",
         "required": false,
-        "description": "",
-        "nullable": true
+        "description": ""
       },
       "scope": {
         "in": "body",
         "type": "string[]",
         "required": false,
-        "description": "",
-        "nullable": true
+        "description": ""
       },
       "formula": {
         "in": "body",
@@ -378,7 +390,21 @@ export const tools = {
         "type": "string[]",
         "required": false,
         "description": "Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti [\"SYARIAH\", \"IDXENERGY\"])",
-        "nullable": true
+        "enum": [
+          "COMPOSITE",
+          "SYARIAH",
+          "IDXENERGY",
+          "IDXBASIC",
+          "IDXINDUST",
+          "IDXNONCYC",
+          "IDXCYCLIC",
+          "IDXHEALTH",
+          "IDXFINANCE",
+          "IDXPROPERT",
+          "IDXTECHNO",
+          "IDXINFRA",
+          "IDXTRANS"
+        ]
       }
     },
     "example": "screener-save 'name=Volume Breakout' scope=public 'formula=close > prev AND volume > 1000000' category=SYARIAH"
@@ -407,15 +433,13 @@ export const tools = {
         "in": "body",
         "type": "string",
         "required": false,
-        "description": "",
-        "nullable": true
+        "description": ""
       },
       "scope": {
         "in": "body",
         "type": "string[]",
         "required": false,
-        "description": "",
-        "nullable": true
+        "description": ""
       },
       "formula": {
         "in": "body",
@@ -428,7 +452,21 @@ export const tools = {
         "type": "string[]",
         "required": false,
         "description": "Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti [\"SYARIAH\", \"IDXENERGY\"])",
-        "nullable": true
+        "enum": [
+          "COMPOSITE",
+          "SYARIAH",
+          "IDXENERGY",
+          "IDXBASIC",
+          "IDXINDUST",
+          "IDXNONCYC",
+          "IDXCYCLIC",
+          "IDXHEALTH",
+          "IDXFINANCE",
+          "IDXPROPERT",
+          "IDXTECHNO",
+          "IDXINFRA",
+          "IDXTRANS"
+        ]
       }
     },
     "example": "screener-update id=1 'name=Volume Breakout' scope=public 'formula=close > prev AND volume > 1000000' category=SYARIAH"

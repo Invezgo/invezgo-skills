@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented in this file.
 
+## [2.1.0] - 2026-11-28
+
+Tool registry regenerated from the latest Invezgo OpenAPI specification.
+
+### Added
+- `invezgo-data` tools: `large-orders` (the day's largest aggressor orders, realtime), `footprint` (volume per
+  minute per price by aggressor side, realtime), `candle-brokers` (brokers behind one time window of up to 1 hour),
+  `flow-of-funds` and `free-float`.
+
+### Changed
+- `running-trade`: `limit` now allows at most 500 rows per page (was 1000).
+- `batch-order-book`: `time` accepts `HH:mm:ss` as well as `HH:mm`.
+- Tool descriptions, arguments and references in all three skills follow the latest API documentation.
+
 ## [2.0.0] - 2026-10-27
 
 Tool registry is now generated from the official Invezgo OpenAPI specification (Invezgo API 1.2).

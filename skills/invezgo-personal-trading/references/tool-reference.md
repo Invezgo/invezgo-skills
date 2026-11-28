@@ -219,7 +219,7 @@ node scripts/run.mjs journal-summary from=2026-01-01 to=2026-12-31
 Add Journal Transaction. Add one BUY or SELL transaction to the user's journal and update the portfolio. A BUY adds lots and recalculates the average price (incl. buy fee) for the stock code + broker pair; a SELL reduces lots and records a realized trade (profit/loss) shown in `GET /trades`.
 
 ```bash
-node scripts/run.mjs journal-add code=BBCA broker=AK date=2026-10-16 lot=10 fee=0.15 price=9875 scope=public
+node scripts/run.mjs journal-add code=BBCA broker=AK date=2026-10-16 lot=10 fee=0.15 price=9875 scope=public note=VALUE
 ```
 
 | Argumen | Wajib | Tipe | Keterangan |
@@ -230,9 +230,9 @@ node scripts/run.mjs journal-add code=BBCA broker=AK date=2026-10-16 lot=10 fee=
 | `lot` | ya | number |  |
 | `fee` | ya | number |  |
 | `price` | ya | number |  |
-| `status` | tidak | string |  |
+| `status` | tidak | string |  Pilihan: `BUY`, `SELL`. |
 | `scope` | ya | string[] |  |
-| `note` | tidak | string |  |
+| `note` | ya | string |  |
 
 ### `journal-delete`
 
@@ -335,11 +335,12 @@ node scripts/run.mjs alert-create 'name=BBCA tembus 10.000' category=COMPOSITE e
 |---|---|---|---|
 | `name` | ya | string |  |
 | `description` | tidak | string |  |
-| `category` | tidak | string[] | Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti ["SYARIAH", "IDXENERGY"]) |
-| `every` | ya | string |  |
-| `send` | ya | string |  |
+| `category` | tidak | string[] | Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti ["SYARIAH", "IDXENERGY"]) Pilihan: `COMPOSITE`, `SYARIAH`, `IDXENERGY`, `IDXBASIC`, `IDXINDUST`, `IDXNONCYC`, `IDXCYCLIC`, `IDXHEALTH`, `IDXFINANCE`, `IDXPROPERT`, `IDXTECHNO`, `IDXINFRA`, `IDXTRANS`. |
+| `every` | ya | string |  Pilihan: `FOURTY_FIVE_SECONDS`, `ONE_MINUTE`, `FIVE_MINUTES`, `TEN_MINUTES`, `THIRTY_MINUTES`, `ONE_HOUR`, `END_SESSION`, `END_OF_DAY`. |
+| `send` | ya | string |  Pilihan: `IN_OUT`, `IN`, `OUT`. |
 | `scope` | tidak | string[] |  |
-| `formula` | ya | string |  |
+| `formula` | ya | string | Formula alert, maksimal 2048 karakter (sama dengan formula screener) |
+| `channel` | tidak | string | Tujuan pengiriman alert. TELEGRAM (default), WEBHOOK (webhook akun, domain `alert`), atau MCP (MCP Events untuk agen AI). WEBHOOK dan MCP membutuhkan paket PRIME, MAX, atau ELITE. Pilihan: `TELEGRAM`, `WEBHOOK`, `MCP`. |
 
 ### `alert-test`
 
@@ -352,7 +353,7 @@ node scripts/run.mjs alert-test 'formula=close > prev AND volume > 1000000' cate
 | Argumen | Wajib | Tipe | Keterangan |
 |---|---|---|---|
 | `formula` | ya | string |  |
-| `category` | tidak | string[] | Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti ["SYARIAH", "IDXENERGY"]) |
+| `category` | tidak | string[] | Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti ["SYARIAH", "IDXENERGY"]) Pilihan: `COMPOSITE`, `SYARIAH`, `IDXENERGY`, `IDXBASIC`, `IDXINDUST`, `IDXNONCYC`, `IDXCYCLIC`, `IDXHEALTH`, `IDXFINANCE`, `IDXPROPERT`, `IDXTECHNO`, `IDXINFRA`, `IDXTRANS`. |
 
 ### `alert-update`
 
@@ -367,11 +368,12 @@ node scripts/run.mjs alert-update id=1 'name=BBCA tembus 10.000' category=COMPOS
 | `id` | ya | string | ID alert, diambil dari field `id` pada response `GET /alerts`. |
 | `name` | ya | string |  |
 | `description` | tidak | string |  |
-| `category` | tidak | string[] | Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti ["SYARIAH", "IDXENERGY"]) |
-| `every` | ya | string |  |
-| `send` | ya | string |  |
-| `formula` | ya | string |  |
+| `category` | tidak | string[] | Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti ["SYARIAH", "IDXENERGY"]) Pilihan: `COMPOSITE`, `SYARIAH`, `IDXENERGY`, `IDXBASIC`, `IDXINDUST`, `IDXNONCYC`, `IDXCYCLIC`, `IDXHEALTH`, `IDXFINANCE`, `IDXPROPERT`, `IDXTECHNO`, `IDXINFRA`, `IDXTRANS`. |
+| `every` | ya | string |  Pilihan: `FOURTY_FIVE_SECONDS`, `ONE_MINUTE`, `FIVE_MINUTES`, `TEN_MINUTES`, `THIRTY_MINUTES`, `ONE_HOUR`, `END_SESSION`, `END_OF_DAY`. |
+| `send` | ya | string |  Pilihan: `IN_OUT`, `IN`, `OUT`. |
+| `formula` | ya | string | Formula alert, maksimal 2048 karakter (sama dengan formula screener) |
 | `scope` | tidak | string[] |  |
+| `channel` | tidak | string | Tujuan pengiriman alert. TELEGRAM (default), WEBHOOK (webhook akun, domain `alert`), atau MCP (MCP Events untuk agen AI). WEBHOOK dan MCP membutuhkan paket PRIME, MAX, atau ELITE. Jika tidak dikirim, channel alert tidak berubah. Pilihan: `TELEGRAM`, `WEBHOOK`, `MCP`. |
 
 ### `alert-delete`
 

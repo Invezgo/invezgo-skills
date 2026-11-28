@@ -173,8 +173,8 @@ node scripts/run.mjs screener 'formula=close > prev AND volume > 1000000' catego
 
 | Argumen | Wajib | Tipe | Keterangan |
 |---|---|---|---|
-| `formula` | ya | string | Formula untuk screening saham |
-| `category` | tidak | string[] | Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti ["SYARIAH", "IDXENERGY"]) |
+| `formula` | ya | string | Formula untuk screening saham - Mengacu pada [Variabel Formula](https://docs.invezgo.com/features/formula-variables/) |
+| `category` | tidak | string[] | Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti ["SYARIAH", "IDXENERGY"]) Pilihan: `COMPOSITE`, `SYARIAH`, `IDXENERGY`, `IDXBASIC`, `IDXINDUST`, `IDXNONCYC`, `IDXCYCLIC`, `IDXHEALTH`, `IDXFINANCE`, `IDXPROPERT`, `IDXTECHNO`, `IDXINFRA`, `IDXTRANS`. |
 
 ### `screener-list`
 
@@ -198,7 +198,7 @@ node scripts/run.mjs screener-save 'name=Volume Breakout' scope=public 'formula=
 | `description` | tidak | string |  |
 | `scope` | tidak | string[] |  |
 | `formula` | ya | string |  |
-| `category` | tidak | string[] | Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti ["SYARIAH", "IDXENERGY"]) |
+| `category` | tidak | string[] | Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti ["SYARIAH", "IDXENERGY"]) Pilihan: `COMPOSITE`, `SYARIAH`, `IDXENERGY`, `IDXBASIC`, `IDXINDUST`, `IDXNONCYC`, `IDXCYCLIC`, `IDXHEALTH`, `IDXFINANCE`, `IDXPROPERT`, `IDXTECHNO`, `IDXINFRA`, `IDXTRANS`. |
 
 ### `screener-update`
 
@@ -215,7 +215,7 @@ node scripts/run.mjs screener-update id=1 'name=Volume Breakout' scope=public 'f
 | `description` | tidak | string |  |
 | `scope` | tidak | string[] |  |
 | `formula` | ya | string |  |
-| `category` | tidak | string[] | Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti ["SYARIAH", "IDXENERGY"]) |
+| `category` | tidak | string[] | Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti ["SYARIAH", "IDXENERGY"]) Pilihan: `COMPOSITE`, `SYARIAH`, `IDXENERGY`, `IDXBASIC`, `IDXINDUST`, `IDXNONCYC`, `IDXCYCLIC`, `IDXHEALTH`, `IDXFINANCE`, `IDXPROPERT`, `IDXTECHNO`, `IDXINFRA`, `IDXTRANS`. |
 
 ### `screener-delete`
 

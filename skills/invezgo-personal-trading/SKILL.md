@@ -1,7 +1,7 @@
 ---
 name: invezgo-personal-trading
 description: Read and manage the user's own Invezgo account data - watchlists and watchlist groups, portfolio, trading journal, realized trades and profit/loss, and live formula alerts. Use when the user asks about "my portfolio", "my watchlist", "my trades", "my journal", PnL or win rate, or wants to add, update or delete their watchlist items, journal entries, notes or alerts.
-version: 2.0.0
+version: 2.1.0
 metadata: {"openclaw": {"requires": {"bins": ["node"], "env": ["INVEZGO_API_KEY"]}, "primaryEnv": "INVEZGO_API_KEY", "homepage": "https://invezgo.com"}, "hermes": {"tags": ["finance", "stocks", "indonesia", "portfolio"]}}
 required_environment_variables:
   - name: INVEZGO_API_KEY

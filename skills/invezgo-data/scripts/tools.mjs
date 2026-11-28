@@ -182,7 +182,7 @@ export const tools = {
   },
   "batch-intraday-data": {
     "summary": "Batch Stock Intraday Data",
-    "description": "Get compact intraday price data for multiple stocks at once in a single request (up to 10 codes on the MAX plan, 25 on the ELITE plan).",
+    "description": "Get compact intraday price data for multiple stocks at once in a single request (up to 20 codes on the MAX plan, 50 on the ELITE plan).",
     "method": "GET",
     "path": "/batch/intraday-data/{code}",
     "cache": "realtime",
@@ -192,7 +192,7 @@ export const tools = {
         "in": "path",
         "type": "string",
         "required": true,
-        "description": "Daftar kode saham yang dipisahkan `|` atau koma, mis. `BBCA|GOTO|TLKM`. Maksimal 10 kode (paket MAX) atau 25 kode (paket ELITE) per request."
+        "description": "Daftar kode saham yang dipisahkan `|` atau koma, mis. `BBCA|GOTO|TLKM`. Maksimal 20 kode (paket MAX) atau 50 kode (paket ELITE) per request."
       },
       "market": {
         "in": "query",
@@ -217,7 +217,7 @@ export const tools = {
   },
   "batch-intraday-index": {
     "summary": "Batch Index Intraday Data",
-    "description": "Get compact intraday data for multiple indexes at once in a single request (up to 10 codes on the MAX plan, 25 on the ELITE plan).",
+    "description": "Get compact intraday data for multiple indexes at once in a single request (up to 20 codes on the MAX plan, 50 on the ELITE plan).",
     "method": "GET",
     "path": "/batch/intraday-index/{code}",
     "cache": "realtime",
@@ -227,14 +227,14 @@ export const tools = {
         "in": "path",
         "type": "string",
         "required": true,
-        "description": "Daftar kode indeks yang dipisahkan `|` atau koma, mis. `COMPOSITE|LQ45|IDX30`. Maksimal 10 kode (paket MAX) atau 25 kode (paket ELITE) per request. Daftar indeks tersedia di `/analysis/list/index`."
+        "description": "Daftar kode indeks yang dipisahkan `|` atau koma, mis. `COMPOSITE|LQ45|IDX30`. Maksimal 20 kode (paket MAX) atau 50 kode (paket ELITE) per request. Daftar indeks tersedia di `/analysis/list/index`."
       }
     },
     "example": "batch-intraday-index 'code=COMPOSITE|LQ45|IDX30'"
   },
   "batch-order-book": {
     "summary": "Batch Stock Order Book",
-    "description": "Get order book data for multiple stocks at once in a single request (up to 10 codes on the MAX plan, 25 on the ELITE plan).",
+    "description": "Get order book data for multiple stocks at once in a single request (up to 20 codes on the MAX plan, 50 on the ELITE plan).",
     "method": "GET",
     "path": "/batch/order-book/{code}",
     "cache": "realtime",
@@ -244,7 +244,7 @@ export const tools = {
         "in": "path",
         "type": "string",
         "required": true,
-        "description": "Daftar kode saham yang dipisahkan `|` atau koma, mis. `BBCA|GOTO|TLKM`. Maksimal 10 kode (paket MAX) atau 25 kode (paket ELITE) per request."
+        "description": "Daftar kode saham yang dipisahkan `|` atau koma, mis. `BBCA|GOTO|TLKM`. Maksimal 20 kode (paket MAX) atau 50 kode (paket ELITE) per request."
       },
       "market": {
         "in": "query",
@@ -268,7 +268,7 @@ export const tools = {
         "in": "query",
         "type": "string",
         "required": false,
-        "description": "Jam order book dalam WIB, format `HH:mm` dengan presisi menit. Kirim bersama `date`."
+        "description": "Jam order book dalam WIB, format `HH:mm` atau `HH:mm:ss`; diambil snapshot terdekat pada tanggal tersebut. Kirim bersama `date`."
       }
     },
     "example": "batch-order-book 'code=BBCA|GOTO|TLKM'"
@@ -431,6 +431,41 @@ export const tools = {
     },
     "example": "calendar"
   },
+  "candle-brokers": {
+    "summary": "Stock Candle Brokers",
+    "description": "Get the brokers behind the trades of one time window (e.g. one candle) on a trading day: aggressor and passive sides, net per broker, and foreign lot totals. Regular board (RG) only, with a known trade side.",
+    "method": "GET",
+    "path": "/analysis/candle-brokers/{code}",
+    "cache": "default",
+    "body": false,
+    "args": {
+      "code": {
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`."
+      },
+      "date": {
+        "in": "query",
+        "type": "string",
+        "required": true,
+        "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong."
+      },
+      "timefrom": {
+        "in": "query",
+        "type": "string",
+        "required": true,
+        "description": "Awal jendela waktu (`HH:MM` atau `HH:MM:SS`, WIB). Harus kelipatan menit penuh (detik `:00`)."
+      },
+      "timeto": {
+        "in": "query",
+        "type": "string",
+        "required": true,
+        "description": "Akhir jendela waktu inklusif (`HH:MM` atau `HH:MM:SS`, WIB). Harus berakhir di detik `:59`, tidak lebih awal dari `timefrom`, dan maksimal 1 jam dari `timefrom`."
+      }
+    },
+    "example": "candle-brokers code=BBCA date=2024-12-30 timefrom=09:00:00 timeto=09:04:59"
+  },
   "chart": {
     "summary": "Stock Chart",
     "description": "Get complete stock price chart data with OHLCV data for a specific period.",
@@ -555,7 +590,7 @@ export const tools = {
   },
   "disclosure": {
     "summary": "Stock Disclosure Information",
-    "description": "Get the IDX disclosure listing (REPORT-category posts).",
+    "description": "Get the IDX disclosure listing.",
     "method": "GET",
     "path": "/analysis/disclosure",
     "cache": "default",
@@ -580,6 +615,44 @@ export const tools = {
         "type": "string",
         "required": false,
         "description": "Filter kode saham, mis. `BBCA` (opsional)."
+      },
+      "type": {
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "Filter tipe laporan (opsional, huruf besar/kecil bebas).",
+        "enum": [
+          "shareholder",
+          "financial",
+          "rups",
+          "volatility_explanation",
+          "press_release",
+          "public_expose",
+          "right_issue",
+          "dividen",
+          "ad_publication",
+          "use_of_proceeds",
+          "exchange_clarification",
+          "trading_suspension",
+          "operational_report",
+          "annual_report",
+          "financial_info",
+          "rating",
+          "structured_warrant",
+          "bond",
+          "management",
+          "buyback",
+          "ownership",
+          "capital_action",
+          "public_offering",
+          "material_transaction",
+          "agreement",
+          "corporate_group",
+          "articles_identity",
+          "legal",
+          "material_info",
+          "other"
+        ]
       }
     },
     "example": "disclosure"
@@ -687,6 +760,90 @@ export const tools = {
       }
     },
     "example": "financial-chart code=BBCA statement=IS type=FY account=4e2a2ad6e9b8adbfb2c135edf0f86f5e"
+  },
+  "flow-of-funds": {
+    "summary": "Stock Flow of Funds",
+    "description": "Get a company's income statement flow of funds (Sankey) per period: revenue by product/service, cost of revenue and its breakdown, operating expenses, operating profit, profit before tax, tax, net profit and profit attributable to the parent.",
+    "method": "GET",
+    "path": "/analysis/flow-of-funds/{code}",
+    "cache": "default",
+    "body": false,
+    "args": {
+      "code": {
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`."
+      },
+      "type": {
+        "in": "query",
+        "type": "string",
+        "required": true,
+        "description": "Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu.",
+        "enum": [
+          "FY",
+          "Q",
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4"
+        ]
+      },
+      "limit": {
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "description": "Jumlah periode terakhir yang ditampilkan.",
+        "default": 8
+      }
+    },
+    "example": "flow-of-funds code=BBCA type=FY"
+  },
+  "footprint": {
+    "summary": "Stock Footprint",
+    "description": "Get the footprint of one trading day: traded volume per minute per price, split by aggressor side (BUY = HAKA, SELL = HAKI; the side comes from `action`), regular board (RG) only.",
+    "method": "GET",
+    "path": "/analysis/footprint/{code}",
+    "cache": "realtime",
+    "body": false,
+    "args": {
+      "code": {
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`."
+      },
+      "date": {
+        "in": "query",
+        "type": "string",
+        "required": true,
+        "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong."
+      }
+    },
+    "example": "footprint code=BBCA date=2024-12-30"
+  },
+  "free-float": {
+    "summary": "Stock Free Float",
+    "description": "Get the issuer's monthly free float share data for a specific period.",
+    "method": "GET",
+    "path": "/analysis/free-float/{code}",
+    "cache": "default",
+    "body": false,
+    "args": {
+      "code": {
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`."
+      },
+      "range": {
+        "in": "query",
+        "type": "integer",
+        "required": true,
+        "description": "Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan."
+      }
+    },
+    "example": "free-float code=BBCA range=6"
   },
   "index-chart": {
     "summary": "Index Chart",
@@ -1249,6 +1406,29 @@ export const tools = {
     },
     "example": "keystat-chart code=BBCA type=FY name=ROE"
   },
+  "large-orders": {
+    "summary": "Stock Large Orders",
+    "description": "Get large aggressive orders for one trading day: trades are grouped by the aggressor's order number (the party that triggered the trade; the side comes from `action` BUY/SELL), regular board (RG) only.",
+    "method": "GET",
+    "path": "/analysis/large-orders/{code}",
+    "cache": "realtime",
+    "body": false,
+    "args": {
+      "code": {
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`."
+      },
+      "date": {
+        "in": "query",
+        "type": "string",
+        "required": true,
+        "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong."
+      }
+    },
+    "example": "large-orders code=BBCA date=2024-12-30"
+  },
   "list-broker": {
     "summary": "Broker List",
     "description": "Get a complete list of all brokers/securities registered as exchange members at IDX.",
@@ -1394,7 +1574,7 @@ export const tools = {
         "in": "query",
         "type": "string",
         "required": false,
-        "description": "Jam snapshot order book dalam WIB, format `HH:mm` pada jam perdagangan (09:00–15:59). Wajib dikirim bersama `date`."
+        "description": "Jam snapshot order book dalam WIB, format `HH:mm` atau `HH:mm:ss` pada jam perdagangan (09:00–15:59); mengembalikan snapshot terdekat pada tanggal tersebut. Wajib dikirim bersama `date`."
       }
     },
     "example": "order-book code=BBCA market=RG"

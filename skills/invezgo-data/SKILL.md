@@ -1,7 +1,7 @@
 ---
 name: invezgo-data
 description: Fetch Indonesian stock market data (IDX / BEI) from the official Invezgo API. Use when the user asks about Indonesian stocks, indexes or brokers - company profiles, prices and charts, realtime order book, running trade and intraday data, top gainers/losers, foreign and retail flow, broker summary and accumulation (bandarmologi), shareholders and ownership, financial statements and key statistics, news, disclosures, corporate actions, sector rotation, or community posts.
-version: 2.0.0
+version: 2.1.0
 metadata: {"openclaw": {"requires": {"bins": ["node"], "env": ["INVEZGO_API_KEY"]}, "primaryEnv": "INVEZGO_API_KEY", "homepage": "https://invezgo.com"}, "hermes": {"tags": ["finance", "stocks", "indonesia", "idx"]}}
 required_environment_variables:
   - name: INVEZGO_API_KEY
