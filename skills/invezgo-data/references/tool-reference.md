@@ -208,7 +208,7 @@ node scripts/run.mjs chart code=BBCA
 
 ### `chart-multi-time`
 
-Stock/Index Multi Timeframe Chart. Get multi-timeframe chart data for stocks or indexes.
+Stock Multi Timeframe Chart. Get multi-timeframe chart data for stocks.
 
 ```bash
 node scripts/run.mjs chart-multi-time code=BBCA from=2024-12-01 to=2024-12-31
@@ -216,10 +216,10 @@ node scripts/run.mjs chart-multi-time code=BBCA from=2024-12-01 to=2024-12-31
 
 | Argumen | Wajib | Tipe | Keterangan |
 |---|---|---|---|
-| `code` | ya | string | Kode saham (mis. `BBCA`) atau kode indeks (mis. `COMPOSITE`). Daftar kode tersedia di `/analysis/list/stock` dan `/analysis/list/index`. |
+| `code` | ya | string | Kode saham (mis. `BBCA`). Daftar kode tersedia di `/analysis/list/stock`. |
 | `from` | ya | string | Tanggal awal periode (`YYYY-MM-DD`). Harus lebih kecil atau sama dengan `to`. Batas data historis mengikuti `timeframe`. |
 | `to` | ya | string | Tanggal akhir periode (`YYYY-MM-DD`). Harus lebih besar atau sama dengan `from`. |
-| `timeframe` | tidak | string | Timeframe candle: `1`, `5`, `15`, `30`, `60` = menit; `D` = harian, `W` = mingguan, `M` = bulanan. Batas data historis: `1` = 3 bulan, `5` = 6 bulan, `15` = 12 bulan, lainnya 24 bulan. Opsional, default `D`; harus huruf kapital. Pilihan: `1`, `5`, `15`, `30`, `60`, `D`, `W`, `M`. Default: `D`. |
+| `timeframe` | tidak | string | Timeframe candle: `1`, `5`, `15`, `30`, `60` = menit; `D` = harian, `W` = mingguan, `M` = bulanan. Batas data historis: `1` = 1 bulan, `5` = 2 bulan, `15` = 4 bulan, `30` = 6 bulan, `60` = 12 bulan, `D`/`W`/`M` = 24 bulan. Opsional, default `D`; harus huruf kapital. Pilihan: `1`, `5`, `15`, `30`, `60`, `D`, `W`, `M`. Default: `D`. |
 
 ### `chart-indicator`
 
@@ -325,13 +325,13 @@ node scripts/run.mjs queue code=BBCA price=9250 side=BUY
 Stock Running Trade. Get realtime/historical running trade transaction data for a specific stock code.
 
 ```bash
-node scripts/run.mjs running-trade code=BBCA date=2026-03-25
+node scripts/run.mjs running-trade code=BBCA date=2026-11-30
 ```
 
 | Argumen | Wajib | Tipe | Keterangan |
 |---|---|---|---|
 | `code` | ya | string | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `date` | ya | string | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `date` | ya | string | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 | `page` | tidak | integer | Nomor halaman, dimulai dari 1. Default: `1`. |
 | `limit` | tidak | integer | Jumlah transaksi per halaman. Default: `50`. |
 | `type` | tidak | string | Sisi transaksi: `BUY` = match di harga offer (inisiatif beli), `SELL` = match di harga bid (inisiatif jual), `ALL` = seluruh transaksi. Diabaikan saat jam bursa (tanggal hari ini, 08:45–16:15 WIB pada hari bursa); hanya berlaku pada pengambilan data sehari penuh. Pilihan: `ALL`, `BUY`, `SELL`. Default: `ALL`. |
@@ -350,39 +350,39 @@ node scripts/run.mjs running-trade code=BBCA date=2026-03-25
 Stock Large Orders. Get large aggressive orders for one trading day: trades are grouped by the aggressor's order number (the party that triggered the trade; the side comes from `action` BUY/SELL), regular board (RG) only.
 
 ```bash
-node scripts/run.mjs large-orders code=BBCA date=2024-12-30
+node scripts/run.mjs large-orders code=BBCA date=2026-11-30
 ```
 
 | Argumen | Wajib | Tipe | Keterangan |
 |---|---|---|---|
 | `code` | ya | string | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `date` | ya | string | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `date` | ya | string | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 
 ### `footprint`
 
 Stock Footprint. Get the footprint of one trading day: traded volume per minute per price, split by aggressor side (BUY = HAKA, SELL = HAKI; the side comes from `action`), regular board (RG) only.
 
 ```bash
-node scripts/run.mjs footprint code=BBCA date=2024-12-30
+node scripts/run.mjs footprint code=BBCA date=2026-11-30
 ```
 
 | Argumen | Wajib | Tipe | Keterangan |
 |---|---|---|---|
 | `code` | ya | string | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `date` | ya | string | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `date` | ya | string | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 
 ### `candle-brokers`
 
 Stock Candle Brokers. Get the brokers behind the trades of one time window (e.g. one candle) on a trading day: aggressor and passive sides, net per broker, and foreign lot totals. Regular board (RG) only, with a known trade side.
 
 ```bash
-node scripts/run.mjs candle-brokers code=BBCA date=2024-12-30 timefrom=09:00:00 timeto=09:04:59
+node scripts/run.mjs candle-brokers code=BBCA date=2026-11-30 timefrom=09:00:00 timeto=09:04:59
 ```
 
 | Argumen | Wajib | Tipe | Keterangan |
 |---|---|---|---|
 | `code` | ya | string | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `date` | ya | string | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `date` | ya | string | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 | `timefrom` | ya | string | Awal jendela waktu (`HH:MM` atau `HH:MM:SS`, WIB). Harus kelipatan menit penuh (detik `:00`). |
 | `timeto` | ya | string | Akhir jendela waktu inklusif (`HH:MM` atau `HH:MM:SS`, WIB). Harus berakhir di detik `:59`, tidak lebih awal dari `timefrom`, dan maksimal 1 jam dari `timefrom`. |
 
@@ -391,26 +391,26 @@ node scripts/run.mjs candle-brokers code=BBCA date=2024-12-30 timefrom=09:00:00 
 Stock Price Table. Get daily stock trading price transaction table with volume and frequency details for a specific period.
 
 ```bash
-node scripts/run.mjs price-table code=BBCA date=2024-12-30
+node scripts/run.mjs price-table code=BBCA date=2026-11-30
 ```
 
 | Argumen | Wajib | Tipe | Keterangan |
 |---|---|---|---|
 | `code` | ya | string | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `date` | ya | string | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `date` | ya | string | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 
 ### `time-table`
 
 Stock Time Table. Get daily stock trading time transaction table with HAKA/HAKI volume (lots) and percentage details per time interval for a specific period.
 
 ```bash
-node scripts/run.mjs time-table code=BBCA date=2024-12-30 range=60
+node scripts/run.mjs time-table code=BBCA date=2026-11-30 range=60
 ```
 
 | Argumen | Wajib | Tipe | Keterangan |
 |---|---|---|---|
 | `code` | ya | string | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `date` | ya | string | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `date` | ya | string | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 | `range` | ya | integer | Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam. |
 
 ### `price-diary`
@@ -430,13 +430,13 @@ node scripts/run.mjs price-diary code=BBCA
 Stock Price Seasonality. Get monthly stock price change table with seasonality analysis for a specific period.
 
 ```bash
-node scripts/run.mjs price-seasonal code=BBCA range=3
+node scripts/run.mjs price-seasonal code=BBCA range=2
 ```
 
 | Argumen | Wajib | Tipe | Keterangan |
 |---|---|---|---|
 | `code` | ya | string | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `range` | ya | integer | Jumlah tahun data historis untuk menghitung pola musiman harga bulanan, mis. `3` untuk 3 tahun terakhir. Nilai efektif maksimal 20. |
+| `range` | ya | integer | Jumlah tahun data historis untuk menghitung pola musiman harga bulanan, mis. `2` untuk 2 tahun terakhir. Nilai efektif maksimal 2 (nilai lebih besar dibatasi ke 2). |
 
 ## Batch (banyak saham, 1 request)
 
@@ -594,13 +594,13 @@ node scripts/run.mjs inventory-broker code=AK,BK from=2024-12-01 to=2024-12-31 s
 Stock Momentum Chart. Get momentum chart data for real-time transaction analysis with HAKA HAKI details for a specific period.
 
 ```bash
-node scripts/run.mjs momentum code=BBCA date=2024-12-30 range=60 scope=value
+node scripts/run.mjs momentum code=BBCA date=2026-11-30 range=60 scope=value
 ```
 
 | Argumen | Wajib | Tipe | Keterangan |
 |---|---|---|---|
 | `code` | ya | string | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `date` | ya | string | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `date` | ya | string | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 | `range` | ya | integer | Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam. |
 | `scope` | ya | string | Basis perhitungan: `value` = nilai transaksi (Rupiah), `volume` = jumlah lembar saham. Pilihan: `value`, `volume`. |
 
@@ -609,13 +609,13 @@ node scripts/run.mjs momentum code=BBCA date=2024-12-30 range=60 scope=value
 Stock Intraday Inventory Chart. Get intraday inventory chart data for transaction analysis with broker activity details for a specific period.
 
 ```bash
-node scripts/run.mjs intraday-inventory code=BBCA date=2024-12-30 range=60 type=value total=10 buyer=ALL seller=ALL market=RG
+node scripts/run.mjs intraday-inventory code=BBCA date=2026-11-30 range=60 type=value total=10 buyer=ALL seller=ALL market=RG
 ```
 
 | Argumen | Wajib | Tipe | Keterangan |
 |---|---|---|---|
 | `code` | ya | string | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `date` | ya | string | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `date` | ya | string | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 | `range` | ya | integer | Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam. |
 | `type` | ya | string | Basis perhitungan: `value` = nilai transaksi (Rupiah), `volume` = jumlah lembar saham. Pilihan: `value`, `volume`. |
 | `total` | ya | integer | Jumlah broker teratas yang ditampilkan. |
@@ -629,13 +629,13 @@ node scripts/run.mjs intraday-inventory code=BBCA date=2024-12-30 range=60 type=
 Stock Distribution Chart. Get sankey chart data for crossing transaction visualization with broker flow details for a specific period.
 
 ```bash
-node scripts/run.mjs sankey code=BBCA date=2024-12-30 type=value buyer=ALL seller=ALL market=RG
+node scripts/run.mjs sankey code=BBCA date=2026-11-30 type=value buyer=ALL seller=ALL market=RG
 ```
 
 | Argumen | Wajib | Tipe | Keterangan |
 |---|---|---|---|
 | `code` | ya | string | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `date` | ya | string | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `date` | ya | string | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 | `type` | ya | string | Basis perhitungan: `value` = nilai transaksi (Rupiah), `volume` = jumlah lembar saham. Pilihan: `value`, `volume`. |
 | `buyer` | ya | string | Jenis investor di sisi pembeli: `ALL` = seluruh investor, `F` = asing, `D` = domestik. Pilihan: `ALL`, `F`, `D`. |
 | `seller` | ya | string | Jenis investor di sisi penjual: `ALL` = seluruh investor, `F` = asing, `D` = domestik. Pilihan: `ALL`, `F`, `D`. |
@@ -754,7 +754,7 @@ node scripts/run.mjs shareholder-ksei code=BBCA range=6
 | Argumen | Wajib | Tipe | Keterangan |
 |---|---|---|---|
 | `code` | ya | string | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `range` | ya | integer | Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan. |
+| `range` | ya | integer | Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan. |
 
 ### `shareholder-detail`
 
@@ -818,7 +818,7 @@ node scripts/run.mjs shareholder-classification code=BBCA range=6
 | Argumen | Wajib | Tipe | Keterangan |
 |---|---|---|---|
 | `code` | ya | string | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `range` | ya | integer | Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan. |
+| `range` | ya | integer | Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan. |
 
 ### `shareholder-classify-table`
 
@@ -843,7 +843,7 @@ node scripts/run.mjs free-float code=BBCA range=6
 | Argumen | Wajib | Tipe | Keterangan |
 |---|---|---|---|
 | `code` | ya | string | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `range` | ya | integer | Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan. |
+| `range` | ya | integer | Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan. |
 
 ## Laporan insider & pemegang saham besar
 
@@ -956,8 +956,8 @@ node scripts/run.mjs financial code=BBCA statement=IS type=FY
 |---|---|---|---|
 | `code` | ya | string | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
 | `statement` | ya | string | Jenis laporan keuangan: `BS` = neraca (balance sheet), `IS` = laba rugi (income statement), `CF` = arus kas (cash flow). Pilihan: `BS`, `IS`, `CF`. |
-| `type` | ya | string | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. Pilihan: `FY`, `Q`, `Q1`, `Q2`, `Q3`, `Q4`. |
-| `limit` | tidak | integer | Jumlah periode laporan terakhir yang ditampilkan. Default: `8`. |
+| `type` | ya | string | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. Pilihan: `FY`, `Q`, `Q1`, `Q2`, `Q3`. |
+| `limit` | tidak | integer | Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). |
 
 ### `financial-chart`
 
@@ -971,8 +971,8 @@ node scripts/run.mjs financial-chart code=BBCA statement=IS type=FY account=4e2a
 |---|---|---|---|
 | `code` | ya | string | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
 | `statement` | ya | string | Jenis laporan keuangan: `BS` = neraca (balance sheet), `IS` = laba rugi (income statement), `CF` = arus kas (cash flow). Pilihan: `BS`, `IS`, `CF`. |
-| `type` | ya | string | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. Pilihan: `FY`, `Q`, `Q1`, `Q2`, `Q3`, `Q4`. |
-| `limit` | tidak | integer | Jumlah periode laporan terakhir yang ditampilkan. Default: `8`. |
+| `type` | ya | string | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. Pilihan: `FY`, `Q`, `Q1`, `Q2`, `Q3`. |
+| `limit` | tidak | integer | Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). |
 | `account` | ya | string | ID akun laporan keuangan (string 32 karakter) yang akan ditampilkan sebagai grafik. Gunakan nilai `rows[].id` dari response `/analysis/financial-statement/{code}` dengan `statement` yang sama; ID yang tidak ditemukan menghasilkan `account_id`/`name` null dengan `amount` 0. |
 
 ### `keystat`
@@ -986,8 +986,8 @@ node scripts/run.mjs keystat code=BBCA type=FY
 | Argumen | Wajib | Tipe | Keterangan |
 |---|---|---|---|
 | `code` | ya | string | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `type` | ya | string | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. Pilihan: `FY`, `Q`, `Q1`, `Q2`, `Q3`, `Q4`. |
-| `limit` | tidak | integer | Jumlah periode terakhir yang ditampilkan. Default: `8`. |
+| `type` | ya | string | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. Pilihan: `FY`, `Q`, `Q1`, `Q2`, `Q3`. |
+| `limit` | tidak | integer | Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). |
 
 ### `keystat-chart`
 
@@ -1000,8 +1000,8 @@ node scripts/run.mjs keystat-chart code=BBCA type=FY name=ROE
 | Argumen | Wajib | Tipe | Keterangan |
 |---|---|---|---|
 | `code` | ya | string | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `type` | ya | string | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. Pilihan: `FY`, `Q`, `Q1`, `Q2`, `Q3`, `Q4`. |
-| `limit` | tidak | integer | Jumlah periode terakhir yang ditampilkan (default 8). Maksimal 8 untuk periode kuartalan (`Q`, `Q1`-`Q4`) dan 3 untuk `type=FY`; karena default 8 melebihi batas FY, `limit` (1-3) wajib diisi saat `type=FY`. Default: `8`. |
+| `type` | ya | string | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. Pilihan: `FY`, `Q`, `Q1`, `Q2`, `Q3`. |
+| `limit` | tidak | integer | Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). |
 | `name` | ya | string | Nama rasio atau statistik kunci yang akan ditampilkan sebagai grafik, mis. `ROE`, `PER`, atau `PBV`. Gunakan nama yang sama persis dengan response `/analysis/keystat/{code}`. |
 
 ### `flow-of-funds`
@@ -1015,8 +1015,8 @@ node scripts/run.mjs flow-of-funds code=BBCA type=FY
 | Argumen | Wajib | Tipe | Keterangan |
 |---|---|---|---|
 | `code` | ya | string | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `type` | ya | string | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. Pilihan: `FY`, `Q`, `Q1`, `Q2`, `Q3`, `Q4`. |
-| `limit` | tidak | integer | Jumlah periode terakhir yang ditampilkan. Default: `8`. |
+| `type` | ya | string | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. Pilihan: `FY`, `Q`, `Q1`, `Q2`, `Q3`. |
+| `limit` | tidak | integer | Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). |
 
 ### `news`
 
@@ -1031,6 +1031,8 @@ node scripts/run.mjs news
 | `page` | tidak | integer | Nomor halaman, dimulai dari 1. Default: `1`. |
 | `limit` | tidak | integer | Jumlah data per halaman, 1-100. Default: `20`. |
 | `code` | tidak | string | Filter kode saham, mis. `BBCA` (opsional). |
+| `from` | tidak | string | Tanggal awal (`YYYY-MM-DD`, WIB), inklusif. Opsional; maksimal 2 tahun ke belakang, default 2 tahun terakhir. Harus lebih kecil atau sama dengan `to`. |
+| `to` | tidak | string | Tanggal akhir (`YYYY-MM-DD`, WIB), inklusif. Opsional; default tanpa batas akhir. |
 
 ### `disclosure`
 
@@ -1046,6 +1048,8 @@ node scripts/run.mjs disclosure
 | `limit` | tidak | integer | Jumlah data per halaman, 1-100. Default: `20`. |
 | `code` | tidak | string | Filter kode saham, mis. `BBCA` (opsional). |
 | `type` | tidak | string | Filter tipe laporan (opsional, huruf besar/kecil bebas). Pilihan: `shareholder`, `financial`, `rups`, `volatility_explanation`, `press_release`, `public_expose`, `right_issue`, `dividen`, `ad_publication`, `use_of_proceeds`, `exchange_clarification`, `trading_suspension`, `operational_report`, `annual_report`, `financial_info`, `rating`, `structured_warrant`, `bond`, `management`, `buyback`, `ownership`, `capital_action`, `public_offering`, `material_transaction`, `agreement`, `corporate_group`, `articles_identity`, `legal`, `material_info`, `other`. |
+| `from` | tidak | string | Tanggal awal (`YYYY-MM-DD`, WIB), inklusif. Opsional; maksimal 2 tahun ke belakang, default 2 tahun terakhir. Harus lebih kecil atau sama dengan `to`. |
+| `to` | tidak | string | Tanggal akhir (`YYYY-MM-DD`, WIB), inklusif. Opsional; default tanpa batas akhir. |
 
 ### `calendar`
 

@@ -449,7 +449,7 @@ export const tools = {
         "in": "query",
         "type": "string",
         "required": true,
-        "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong."
+        "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422)."
       },
       "timefrom": {
         "in": "query",
@@ -464,7 +464,7 @@ export const tools = {
         "description": "Akhir jendela waktu inklusif (`HH:MM` atau `HH:MM:SS`, WIB). Harus berakhir di detik `:59`, tidak lebih awal dari `timefrom`, dan maksimal 1 jam dari `timefrom`."
       }
     },
-    "example": "candle-brokers code=BBCA date=2024-12-30 timefrom=09:00:00 timeto=09:04:59"
+    "example": "candle-brokers code=BBCA date=2026-11-30 timefrom=09:00:00 timeto=09:04:59"
   },
   "chart": {
     "summary": "Stock Chart",
@@ -543,8 +543,8 @@ export const tools = {
     "example": "chart-indicator indicator=bdm code=BBCA from=2024-12-01 to=2024-12-31"
   },
   "chart-multi-time": {
-    "summary": "Stock/Index Multi Timeframe Chart",
-    "description": "Get multi-timeframe chart data for stocks or indexes.",
+    "summary": "Stock Multi Timeframe Chart",
+    "description": "Get multi-timeframe chart data for stocks.",
     "method": "GET",
     "path": "/analysis/chart/multi-time/{code}",
     "cache": "realtime",
@@ -554,7 +554,7 @@ export const tools = {
         "in": "path",
         "type": "string",
         "required": true,
-        "description": "Kode saham (mis. `BBCA`) atau kode indeks (mis. `COMPOSITE`). Daftar kode tersedia di `/analysis/list/stock` dan `/analysis/list/index`."
+        "description": "Kode saham (mis. `BBCA`). Daftar kode tersedia di `/analysis/list/stock`."
       },
       "from": {
         "in": "query",
@@ -572,7 +572,7 @@ export const tools = {
         "in": "query",
         "type": "string",
         "required": false,
-        "description": "Timeframe candle: `1`, `5`, `15`, `30`, `60` = menit; `D` = harian, `W` = mingguan, `M` = bulanan. Batas data historis: `1` = 3 bulan, `5` = 6 bulan, `15` = 12 bulan, lainnya 24 bulan. Opsional, default `D`; harus huruf kapital.",
+        "description": "Timeframe candle: `1`, `5`, `15`, `30`, `60` = menit; `D` = harian, `W` = mingguan, `M` = bulanan. Batas data historis: `1` = 1 bulan, `5` = 2 bulan, `15` = 4 bulan, `30` = 6 bulan, `60` = 12 bulan, `D`/`W`/`M` = 24 bulan. Opsional, default `D`; harus huruf kapital.",
         "enum": [
           "1",
           "5",
@@ -653,6 +653,18 @@ export const tools = {
           "material_info",
           "other"
         ]
+      },
+      "from": {
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "Tanggal awal (`YYYY-MM-DD`, WIB), inklusif. Opsional; maksimal 2 tahun ke belakang, default 2 tahun terakhir. Harus lebih kecil atau sama dengan `to`."
+      },
+      "to": {
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "Tanggal akhir (`YYYY-MM-DD`, WIB), inklusif. Opsional; default tanpa batas akhir."
       }
     },
     "example": "disclosure"
@@ -686,22 +698,20 @@ export const tools = {
         "in": "query",
         "type": "string",
         "required": true,
-        "description": "Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu.",
+        "description": "Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu.",
         "enum": [
           "FY",
           "Q",
           "Q1",
           "Q2",
-          "Q3",
-          "Q4"
+          "Q3"
         ]
       },
       "limit": {
         "in": "query",
         "type": "integer",
         "required": false,
-        "description": "Jumlah periode laporan terakhir yang ditampilkan.",
-        "default": 8
+        "description": "Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2)."
       }
     },
     "example": "financial code=BBCA statement=IS type=FY"
@@ -735,22 +745,20 @@ export const tools = {
         "in": "query",
         "type": "string",
         "required": true,
-        "description": "Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu.",
+        "description": "Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu.",
         "enum": [
           "FY",
           "Q",
           "Q1",
           "Q2",
-          "Q3",
-          "Q4"
+          "Q3"
         ]
       },
       "limit": {
         "in": "query",
         "type": "integer",
         "required": false,
-        "description": "Jumlah periode laporan terakhir yang ditampilkan.",
-        "default": 8
+        "description": "Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2)."
       },
       "account": {
         "in": "query",
@@ -779,22 +787,20 @@ export const tools = {
         "in": "query",
         "type": "string",
         "required": true,
-        "description": "Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu.",
+        "description": "Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu.",
         "enum": [
           "FY",
           "Q",
           "Q1",
           "Q2",
-          "Q3",
-          "Q4"
+          "Q3"
         ]
       },
       "limit": {
         "in": "query",
         "type": "integer",
         "required": false,
-        "description": "Jumlah periode terakhir yang ditampilkan.",
-        "default": 8
+        "description": "Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2)."
       }
     },
     "example": "flow-of-funds code=BBCA type=FY"
@@ -817,10 +823,10 @@ export const tools = {
         "in": "query",
         "type": "string",
         "required": true,
-        "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong."
+        "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422)."
       }
     },
-    "example": "footprint code=BBCA date=2024-12-30"
+    "example": "footprint code=BBCA date=2026-11-30"
   },
   "free-float": {
     "summary": "Stock Free Float",
@@ -840,7 +846,7 @@ export const tools = {
         "in": "query",
         "type": "integer",
         "required": true,
-        "description": "Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan."
+        "description": "Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan."
       }
     },
     "example": "free-float code=BBCA range=6"
@@ -1066,7 +1072,7 @@ export const tools = {
         "in": "query",
         "type": "string",
         "required": true,
-        "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong."
+        "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422)."
       },
       "range": {
         "in": "query",
@@ -1130,7 +1136,7 @@ export const tools = {
         ]
       }
     },
-    "example": "intraday-inventory code=BBCA date=2024-12-30 range=60 type=value total=10 buyer=ALL seller=ALL market=RG"
+    "example": "intraday-inventory code=BBCA date=2026-11-30 range=60 type=value total=10 buyer=ALL seller=ALL market=RG"
   },
   "inventory-broker": {
     "summary": "Broker Inventory Chart",
@@ -1342,22 +1348,20 @@ export const tools = {
         "in": "query",
         "type": "string",
         "required": true,
-        "description": "Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu.",
+        "description": "Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu.",
         "enum": [
           "FY",
           "Q",
           "Q1",
           "Q2",
-          "Q3",
-          "Q4"
+          "Q3"
         ]
       },
       "limit": {
         "in": "query",
         "type": "integer",
         "required": false,
-        "description": "Jumlah periode terakhir yang ditampilkan.",
-        "default": 8
+        "description": "Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2)."
       }
     },
     "example": "keystat code=BBCA type=FY"
@@ -1380,22 +1384,20 @@ export const tools = {
         "in": "query",
         "type": "string",
         "required": true,
-        "description": "Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu.",
+        "description": "Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu.",
         "enum": [
           "FY",
           "Q",
           "Q1",
           "Q2",
-          "Q3",
-          "Q4"
+          "Q3"
         ]
       },
       "limit": {
         "in": "query",
         "type": "integer",
         "required": false,
-        "description": "Jumlah periode terakhir yang ditampilkan (default 8). Maksimal 8 untuk periode kuartalan (`Q`, `Q1`-`Q4`) dan 3 untuk `type=FY`; karena default 8 melebihi batas FY, `limit` (1-3) wajib diisi saat `type=FY`.",
-        "default": 8
+        "description": "Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2)."
       },
       "name": {
         "in": "query",
@@ -1424,10 +1426,10 @@ export const tools = {
         "in": "query",
         "type": "string",
         "required": true,
-        "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong."
+        "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422)."
       }
     },
-    "example": "large-orders code=BBCA date=2024-12-30"
+    "example": "large-orders code=BBCA date=2026-11-30"
   },
   "list-broker": {
     "summary": "Broker List",
@@ -1477,7 +1479,7 @@ export const tools = {
         "in": "query",
         "type": "string",
         "required": true,
-        "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong."
+        "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422)."
       },
       "range": {
         "in": "query",
@@ -1496,7 +1498,7 @@ export const tools = {
         ]
       }
     },
-    "example": "momentum code=BBCA date=2024-12-30 range=60 scope=value"
+    "example": "momentum code=BBCA date=2026-11-30 range=60 scope=value"
   },
   "news": {
     "summary": "Stock News",
@@ -1525,6 +1527,18 @@ export const tools = {
         "type": "string",
         "required": false,
         "description": "Filter kode saham, mis. `BBCA` (opsional)."
+      },
+      "from": {
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "Tanggal awal (`YYYY-MM-DD`, WIB), inklusif. Opsional; maksimal 2 tahun ke belakang, default 2 tahun terakhir. Harus lebih kecil atau sama dengan `to`."
+      },
+      "to": {
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "Tanggal akhir (`YYYY-MM-DD`, WIB), inklusif. Opsional; default tanpa batas akhir."
       }
     },
     "example": "news"
@@ -1853,10 +1867,10 @@ export const tools = {
         "in": "query",
         "type": "integer",
         "required": true,
-        "description": "Jumlah tahun data historis untuk menghitung pola musiman harga bulanan, mis. `3` untuk 3 tahun terakhir. Nilai efektif maksimal 20."
+        "description": "Jumlah tahun data historis untuk menghitung pola musiman harga bulanan, mis. `2` untuk 2 tahun terakhir. Nilai efektif maksimal 2 (nilai lebih besar dibatasi ke 2)."
       }
     },
-    "example": "price-seasonal code=BBCA range=3"
+    "example": "price-seasonal code=BBCA range=2"
   },
   "price-table": {
     "summary": "Stock Price Table",
@@ -1876,10 +1890,10 @@ export const tools = {
         "in": "query",
         "type": "string",
         "required": true,
-        "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong."
+        "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422)."
       }
     },
-    "example": "price-table code=BBCA date=2024-12-30"
+    "example": "price-table code=BBCA date=2026-11-30"
   },
   "queue": {
     "summary": "Stock Order Queue (Tracking)",
@@ -1950,7 +1964,7 @@ export const tools = {
         "in": "query",
         "type": "string",
         "required": true,
-        "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong."
+        "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422)."
       },
       "page": {
         "in": "query",
@@ -2051,7 +2065,7 @@ export const tools = {
         "default": "ASC"
       }
     },
-    "example": "running-trade code=BBCA date=2026-03-25"
+    "example": "running-trade code=BBCA date=2026-11-30"
   },
   "sankey": {
     "summary": "Stock Distribution Chart",
@@ -2071,7 +2085,7 @@ export const tools = {
         "in": "query",
         "type": "string",
         "required": true,
-        "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong."
+        "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422)."
       },
       "type": {
         "in": "query",
@@ -2117,7 +2131,7 @@ export const tools = {
         ]
       }
     },
-    "example": "sankey code=BBCA date=2024-12-30 type=value buyer=ALL seller=ALL market=RG"
+    "example": "sankey code=BBCA date=2026-11-30 type=value buyer=ALL seller=ALL market=RG"
   },
   "search": {
     "summary": "Search Stock or User",
@@ -2438,7 +2452,7 @@ export const tools = {
         "in": "query",
         "type": "integer",
         "required": true,
-        "description": "Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan."
+        "description": "Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan."
       }
     },
     "example": "shareholder-classification code=BBCA range=6"
@@ -2511,7 +2525,7 @@ export const tools = {
         "in": "query",
         "type": "integer",
         "required": true,
-        "description": "Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan."
+        "description": "Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan."
       }
     },
     "example": "shareholder-ksei code=BBCA range=6"
@@ -2866,7 +2880,7 @@ export const tools = {
         "in": "query",
         "type": "string",
         "required": true,
-        "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong."
+        "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422)."
       },
       "range": {
         "in": "query",
@@ -2875,7 +2889,7 @@ export const tools = {
         "description": "Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam."
       }
     },
-    "example": "time-table code=BBCA date=2024-12-30 range=60"
+    "example": "time-table code=BBCA date=2026-11-30 range=60"
   },
   "top-accumulation": {
     "summary": "Top BDM Flow",

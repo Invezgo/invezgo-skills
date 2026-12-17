@@ -2,6 +2,24 @@
 
 All notable changes to this project are documented in this file.
 
+## [2.2.0] - 2026-12-17
+
+Tool registry regenerated from the latest Invezgo OpenAPI specification.
+
+### Added
+- `news` and `disclosure`: optional `from` and `to` (`YYYY-MM-DD`, WIB, inclusive) to filter by date range, up to 2 years back.
+
+### Removed
+- `financial`, `financial-chart`, `keystat`, `keystat-chart` and `flow-of-funds`: `type=Q4`. The API supports `FY`, `Q` and `Q1`–`Q3` only.
+
+### Changed
+- `financial`, `financial-chart`, `keystat`, `keystat-chart` and `flow-of-funds`: `limit` defaults to 2 for `FY` and `Q1`–`Q3` (max 2, last 2 years); `type=Q` keeps default and max 8.
+- `running-trade`: `limit` allows up to 1000 rows per page (was 500).
+- `running-trade`, `large-orders`, `footprint`, `candle-brokers`, `momentum`, `intraday-inventory`, `sankey`, `price-table` and `time-table`: `date` is limited to the last 3 months.
+- `chart-multi-time`: stocks only; history limits are `1` = 1 month, `5` = 2 months, `15` = 4 months, `30` = 6 months, `60` = 12 months, `D`/`W`/`M` = 24 months.
+- `shareholder-ksei`, `shareholder-classification` and `free-float`: `range` is at most 24 months (was 36).
+- Tool descriptions and references follow the latest API documentation.
+
 ## [2.1.0] - 2026-11-28
 
 Tool registry regenerated from the latest Invezgo OpenAPI specification.
